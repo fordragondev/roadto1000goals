@@ -15,6 +15,22 @@ npm install
 npm run dev
 ```
 
+### Docker (no local Node needed)
+
+```bash
+docker compose up --build                 # dev server at http://localhost:4321
+docker compose run --rm web npm run check # typecheck + lint
+docker compose run --rm web npm run build # production build into dist/
+```
+
+## Ads (Google AdSense)
+
+All ad settings live in `src/config/ads.ts`. While `client` is empty no ad code
+is loaded (dev shows dashed placeholders). After AdSense approval, set your
+`ca-pub-…` ID and the two ad unit slot IDs; `/ads.txt` is generated from it.
+Only the bottom slot (below the goal list) is active; the top slot is commented
+out in `src/layouts/Layout.astro` and only shows on screens 900px+ tall if re-enabled.
+
 ## Goal Scraper
 
 Automated scraper fetches goals from Web Source and updates the site data.

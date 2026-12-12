@@ -4,6 +4,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import HeroSection from '../components/HeroSection.astro';
 import RoadSection from '../components/RoadSection.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { adsense, adsEnabled } from '../config/ads';
 import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
 
@@ -67,6 +69,11 @@ const jsonLd = JSON.stringify({
 			gtag('js', new Date());
 			gtag('config', 'G-K6DCEHCT55');
 		</script>
+		<!-- Google AdSense (only loaded once src/config/ads.ts has a publisher ID) -->
+		{adsEnabled && (
+			<script async is:inline crossorigin="anonymous"
+				src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense.client}`}></script>
+		)}
 	</head>
 	<body class="bg-black bg-blend-overlay">
 		<div class="h-screen w-full flex flex-col justify-center items-center animate-fade-in
@@ -75,7 +82,10 @@ const jsonLd = JSON.stringify({
 			<!-- Your content here -->
 			<Header />
 			<HeroSection />
+			<!-- Top ad slot disabled for now; to re-enable, uncomment:
+			<AdSlot slot="afterHero" minScreenHeight={900} class="flex-none px-2" /> -->
 			<RoadSection />
+			<AdSlot slot="beforeFooter" class="flex-none px-2" />
 			<CTASection />
 			<Footer />
 		</div>

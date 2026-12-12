@@ -1,0 +1,58 @@
+---
+import { adsense, adsEnabled, type AdSlotName } from '../config/ads';
+
+interface Props {
+  slot: AdSlotName;
+  /**
+   * Only show on screens at least this tall (px). The homepage fits on one
+   * screen, so on short screens an extra ad would squeeze the goal list.
+   */
+  minScreenHeight?: number;
+  class?: string;
+}
+
+const { slot, minScreenHeight = 0, class: className = '' } = Astro.props;
+const slotId = adsense.slots[slot];
+const show = adsEnabled && slotId !== '';
+// In `npm run dev`, show a dashed placeholder so the layout can be checked
+// before AdSense is set up. Production builds render nothing in that case.
+const showPlaceholder = !show && import.meta.env.DEV;
+
+// Fixed heights keep the one-screen layout stable while ads load: a 60px
+// banner (320x50 / 468x60) by default, 728x90 only on wide *and* tall screens,
+// so laptops at 768px high keep room for the goal list.
+const box = 'h-[60px] [@media(min-width:768px)_and_(min-height:900px)]:h-[90px] w-full max-w-3xl mx-auto overflow-hidden';
+const heightGate = minScreenHeight > 0 ? `ad-min-h-${minScreenHeight}` : '';
+---
+{show && (
+  <aside aria-label="Advertisement" class={`${box} ${heightGate} ${className}`} data-min-screen-height={minScreenHeight}>
+    <ins
+      class="adsbygoogle"
+      style="display:block;width:100%;height:100%"
+      data-ad-client={adsense.client}
+      data-ad-slot={slotId}
+      data-ad-format="horizontal"
+      data-full-width-responsive="false"
+    ></ins>
+    <script is:inline>
+      (function (aside) {
+        // Remove the slot instead of loading an ad nobody can see. AdSense fills
+        // slots in page order, so a hidden one must not stay in the DOM.
+        if (window.innerHeight < Number(aside.dataset.minScreenHeight)) { aside.remove(); return; }
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      })(document.currentScript.parentElement);
+    </script>
+  </aside>
+)}
+{showPlaceholder && (
+  <aside aria-hidden="true" class={`${box} ${heightGate} flex items-center justify-center
+    border border-dashed border-white/30 text-white/40 text-xs font-roboto ${className}`}>
+    Ad slot: {slot}
+  </aside>
+)}
+
+<style is:global>
+  @media (max-height: 899.98px) {
+    .ad-min-h-900 { display: none !important; }
+  }
+</style>
