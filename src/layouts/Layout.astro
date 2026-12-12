@@ -13,7 +13,14 @@ import Footer from '../components/Footer.astro';
 import { getImage } from "astro:assets"
 import cover from "../assets/cover.png"
 
-const optimizedBackgroundImage = await getImage({ src: cover })
+// Background: the source is 4096px wide; 1920px is plenty for a cover background.
+// AVIF (~27KB) for modern browsers, WebP (~52KB) fallback, instead of a ~160KB full-size WebP.
+const bgAvif = await getImage({ src: cover, width: 1920, format: 'avif', quality: 50 })
+const bgWebp = await getImage({ src: cover, width: 1920, format: 'webp', quality: 75 })
+const backgroundStyle =
+  `background-image: url('${bgWebp.src}'); ` +
+  `background-image: image-set(url('${bgAvif.src}') type('image/avif'), url('${bgWebp.src}') type('image/webp')); ` +
+  `z-index: 0;`
 const currentPage = {
   title: "Cristiano Ronaldo's Road to 1000 Goals",
   text: "Goal Tracker: Live Updates.",
@@ -55,7 +62,7 @@ const jsonLd = JSON.stringify({
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="preload" as="image" fetchpriority="high" href={optimizedBackgroundImage.src} />
+		<link rel="preload" as="image" type="image/avif" fetchpriority="high" href={bgAvif.src} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<Fonts />
 		<title>{currentPage.title} | {currentPage.text}</title>
@@ -80,7 +87,7 @@ const jsonLd = JSON.stringify({
 	<body class="bg-black bg-blend-overlay">
 		<div class="h-screen w-full flex flex-col justify-center items-center animate-fade-in
 			bg-cover bg-[calc(50%-50vw)] md:bg-center" aria-label="Cr7 Portugal Jersey"
-			style={`background-image: url('${optimizedBackgroundImage.src}'); z-index: 0;`}>
+			style={backgroundStyle}>
 			<!-- Your content here -->
 			<Header />
 			<HeroSection />
