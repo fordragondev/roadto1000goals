@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
 
 import Header from '../components/Header.astro';
 import HeroSection from '../components/HeroSection.astro';
@@ -56,6 +57,7 @@ const jsonLd = JSON.stringify({
 		<meta name="viewport" content="width=device-width" />
 		<link rel="preload" as="image" fetchpriority="high" href={optimizedBackgroundImage.src} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<Fonts />
 		<title>{currentPage.title} | {currentPage.text}</title>
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={currentPage.description}/>
