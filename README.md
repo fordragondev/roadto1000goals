@@ -66,6 +66,22 @@ npm run build
 npm run preview
 ```
 
+## Deployment (Cloudflare Pages)
+
+The site is fully static and is deployed on Cloudflare Pages (free plan: no request
+or bandwidth limits for static files). Every push to `main` builds and deploys,
+including the scraper's goal updates.
+
+Pages project settings:
+- Framework preset: **Astro**
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node version: from `.node-version` (22)
+
+Headers (security + caching) are in `public/_headers`. `src/pages/404.astro` must stay:
+without a `404.html`, Cloudflare Pages serves the homepage for every unknown URL.
+`vercel.json` holds the same headers for the old Vercel deployment.
+
 ## Security
 
 ```bash

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is an Astro-based website tracking Cristiano Ronaldo's goals toward 1000 career goals. The site is deployed at https://roadto1000goals.com/.
+This is an Astro-based website tracking Cristiano Ronaldo's goals toward 1000 career goals. The site is deployed at https://roadto1000goals.com/ on Cloudflare Pages (static build from `main`; headers in `public/_headers`, keep `src/pages/404.astro`). There is no local Node: run npm commands in Docker (`docker compose run --rm web npm run check`).
 
 ## Implementation Guidance
 

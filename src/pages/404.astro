@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+// A real 404 page. Without one, Cloudflare Pages treats the site as a single-page
+// app and serves the homepage (status 200) for every unknown URL.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Fonts />
+    <title>Page not found | Road to 1000</title>
+  </head>
+  <body class="bg-black">
+    <main class="min-h-screen flex flex-col items-center justify-center gap-4 p-4 text-center font-roboto">
+      <h1 class="text-6xl md:text-8xl">404</h1>
+      <p class="text-white/80">This page doesn't exist.</p>
+      <a href="/" class="underline">Back to the goal tracker</a>
+    </main>
+  </body>
+</html>
