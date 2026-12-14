@@ -66,20 +66,23 @@ npm run build
 npm run preview
 ```
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers)
 
-The site is fully static and is deployed on Cloudflare Pages (free plan: no request
-or bandwidth limits for static files). Every push to `main` builds and deploys,
-including the scraper's goal updates.
+The site is fully static and is deployed on Cloudflare Workers as static assets
+(free plan: requests for static files are free and unlimited). Every push to `main`
+builds and deploys, including the scraper's goal updates.
 
-Pages project settings:
-- Framework preset: **Astro**
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Node version: from `.node-version` (22)
+- Live: https://www.roadto1000goals.com (also https://roadto1000goals.fordragondev.workers.dev)
+- Worker project settings:
+  - Build command: `npm run build`
+  - Output directory: `dist`
+  - Node version: from `.node-version` (22)
+- Domain (Cloudflare DNS): `roadto1000goals.com` and `www` are Worker custom domains.
+  A Redirect Rule sends the root to `www`, and "Always Use HTTPS" is on.
+- AI training crawlers are blocked in Security → Bot traffic (plus `public/robots.txt`).
 
 Headers (security + caching) are in `public/_headers`. `src/pages/404.astro` must stay:
-without a `404.html`, Cloudflare Pages serves the homepage for every unknown URL.
+without a `404.html`, Cloudflare serves the homepage for every unknown URL.
 `vercel.json` holds the same headers for the old Vercel deployment.
 
 ## Security
