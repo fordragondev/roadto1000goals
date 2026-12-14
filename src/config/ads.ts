@@ -15,7 +15,7 @@ export const adsense = {
     /** Between the goal counter and the goal list (currently disabled in Layout.astro). */
     afterHero: '',
     /** Below the goal list, above the footer. */
-    beforeFooter: '',
+    beforeFooter: '8274241993',
   },
 } as const;
 
